@@ -24,3 +24,11 @@
 - 已建立私人 repo [ntnurichman/countdown-timer](https://github.com/ntnurichman/countdown-timer)，使用 `main` 分支與 GitHub `noreply` 提交者地址。
 - 已核對待提交檔案，並用 `git check-ignore` 確認 `.gitignore` 會排除 `.env` 和常見金鑰檔。
 - 依使用者要求將 repo 改為公開，已在 GitHub 設定與 repo 首頁確認顯示 `Public`。
+- 已發布 [v1.0.0](https://github.com/ntnurichman/countdown-timer/releases/tag/v1.0.0)，附上可直接下載的 `CountdownTimer.exe`。已透過公開連結下載，並確認 SHA-256 與專案執行檔一致。
+
+## 操作教學與功能動畫
+
+- [教學網頁](index.html) 使用四張實際執行檔的視窗截圖，提供下載與操作說明。與 `media` 資料夾一起使用。
+- [Python 腳本](promo.py) 使用 Pillow、imageio-ffmpeg 和 Windows 微軟正黑體製作 [20 秒無聲影片](media/countdown.mp4)。已解碼 480 幀並抽查五個場景。
+- 已在 Chrome 以 375 和 1366 像素寬度驗證頁面無水平溢出、教學截圖切換及影片播放與跳轉。
+- 說明網頁使用 `main` 分支根目錄作為 GitHub Pages 發布來源。 [公開說明網頁](https://ntnurichman.github.io/countdown-timer/)

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>倒數計時器｜Windows 下載與使用教學</title>
+<style>
+* {box-sizing:border-box}
+:root {color-scheme:dark;--blue:#83b5ff;--line:#27354c;--muted:#b1bfd6}
+body {margin:0;background:#091120;color:#f6f9ff;font:17px/1.7 "Microsoft JhengHei UI",sans-serif}
+a {color:inherit;text-decoration:none}
+button {font:inherit;cursor:pointer;color:inherit;background:none;border:0}
+a:hover,button:hover {color:var(--blue)}
+.wrap {width:min(1180px,90%);margin:auto}
+header,nav,.brand,.actions,.play,.download {display:flex;align-items:center}
+header {justify-content:space-between;padding:24px 0;border-bottom:1px solid var(--line)}
+.brand {gap:12px;font-size:21px;font-weight:bold}
+.clock {position:relative;width:29px;height:29px;border:3px solid var(--blue);border-radius:50%}
+.clock:before {content:"";position:absolute;top:4px;left:10px;width:6px;height:7px;border:solid var(--blue);border-width:0 0 2px 2px;transform:skewY(25deg)}
+nav {gap:32px;color:var(--muted);font-size:15px}
+.hero,.lesson {display:grid;grid-template-columns:46% 54%;align-items:center}
+.hero {padding:54px 0 68px}
+.eyebrow {font:600 14px/1.6 Consolas,monospace;color:var(--blue);letter-spacing:2px}
+h1,h2,p {margin:0}
+h1 {font-size:clamp(44px,5vw,76px);letter-spacing:-.045em;line-height:1.24;margin:18px 0 24px}
+h1 span {color:var(--blue)}
+p {color:var(--muted);text-wrap:pretty}
+.intro p {max-width:24em;font-size:18px}
+.actions {gap:22px;margin-top:34px;flex-wrap:wrap}
+.download {gap:10px;background:#90baff;color:#081930;border-radius:10px;padding:13px 21px;font-weight:bold}
+.download:hover {background:#b7d3ff;color:#081930}
+.play {gap:10px;padding:10px 0}
+.play:before {content:"▶";font-size:11px;display:grid;place-items:center;border:1px solid currentColor;border-radius:50%;width:26px;height:26px}
+.visual {position:relative;display:grid;place-items:center;aspect-ratio:1.14}
+.visual:before,.visual:after {content:"";position:absolute;aspect-ratio:1;border-radius:50%}
+.visual:before {width:100%;background:radial-gradient(#2863ba 0%,#15376d 38%,transparent 69%)}
+.visual:after {width:86%;background:repeating-conic-gradient(#729ddc 0deg .4deg,transparent .4deg 3deg);mask:radial-gradient(closest-side,transparent 94%,black 95%);opacity:.75}
+img {display:block;width:100%;height:auto;border-radius:2%}
+.visual img {width:87%;z-index:1;box-shadow:0 24px 50px #0008}
+.guide {border-top:1px solid var(--line);padding:56px 0 80px}
+h2 {font-size:clamp(28px,3vw,42px);margin-bottom:26px}
+.lesson {gap:6%;grid-template-columns:43% 51%}
+details {border-bottom:1px solid var(--line);padding:18px 0}
+summary {cursor:pointer;list-style:none;font-weight:bold;font-size:20px}
+summary:after {content:"＋";float:right;color:var(--muted)}
+details[open] summary {color:var(--blue)}
+details[open] summary:after {content:"－"}
+details p {margin:12px 0 4px}
+details a {text-decoration:underline;color:var(--blue)}
+figure {margin:0}
+figcaption {text-align:center;font-size:15px;color:var(--muted);margin-top:16px}
+dialog {width:min(94%,1050px);padding:12px;border:1px solid var(--line);border-radius:16px;background:#091120}
+dialog::backdrop {background:#020610e8}
+dialog button {display:block;margin-left:auto;padding:4px 12px 12px}
+video {display:block;width:100%;aspect-ratio:16/9}
+@media(max-width:850px){
+.hero,.lesson {grid-template-columns:1fr;gap:30px}
+.hero {padding:46px 0 26px}
+.visual {width:min(100%,540px);margin:auto}
+.intro p {max-width:32em}
+nav {gap:16px}
+.actions {font-size:15px;gap:15px}
+.download {padding:12px 14px}
+.guide {padding-top:32px}
+}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="brand"><i class="clock" aria-hidden="true"></i>倒數計時器</div>
+  <nav><a href="#guide">使用教學</a><a href="https://github.com/ntnurichman/countdown-timer">GitHub ↗</a></nav>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div class="intro">
+      <div class="eyebrow">WINDOWS / V1.0.0</div>
+      <h1>專心講解，<br><span>時間一眼掌握。</span></h1>
+      <p>上課、簡報或小組討論時，讓倒數視窗浮在最上層。臨時需要多一點時間？按一下就能再加一分鐘。</p>
+      <div class="actions">
+        <a class="download" href="https://github.com/ntnurichman/countdown-timer/releases/download/v1.0.0/CountdownTimer.exe">↓ 下載 Windows 版</a>
+        <button class="play" id="play">看 20 秒示範</button>
+      </div>
+    </div>
+    <div class="visual"><img src="media/focus.png" alt="Windows 倒數計時器已選好 25 分鐘，顯示置頂與開始按鈕"></div>
+  </section>
+  <section id="guide" class="guide">
+    <h2>第一次使用，從 5 秒試跑開始</h2>
+    <div class="lesson">
+      <div>
+        <details name="step" open data-shot="ready" data-caption="啟動時預設為 5 分鐘，右上角已勾選置頂。">
+          <summary>下載並開啟</summary>
+          <p>在 Windows 電腦上<a href="https://github.com/ntnurichman/countdown-timer/releases/download/v1.0.0/CountdownTimer.exe">下載 CountdownTimer.exe</a>，打開「下載」資料夾，連按兩下檔案。拖曳標題列可移動視窗，拖曳邊框可縮放。點右上角「置頂」即可切換。</p>
+        </details>
+        <details name="step" data-shot="focus" data-caption="快選範例：按「25 分」後，數字會變成 00:25:00。">
+          <summary>設定倒數時間</summary>
+          <p>點一下大數字，輸入 0:05，按 Enter 套用。按 Esc 可取消編輯。也可以輸入 15（15 分鐘）、2:30（2 分 30 秒）或 1:00:00（1 小時）。常用時長可直接選 1、5、10 或 25 分鐘。</p>
+        </details>
+        <details name="step" data-shot="running" data-caption="倒數剩下 3 秒。藍色進度條會隨時間縮短。">
+          <summary>開始、暫停與加時</summary>
+          <p>按「開始」試跑 5 秒。中途按「暫停」可保留剩餘時間，再按「開始」繼續。需要延長時，直接按「+1 分」即可，倒數會繼續進行。</p>
+        </details>
+        <details name="step" data-shot="finish" data-caption="時間到，數字變色並停在 00:00:00。">
+          <summary>時間到，再開一輪</summary>
+          <p>歸零時標題會顯示「時間到」，數字變成珊瑚色，並播放 Windows 系統提示音。點選新的時長，再按「開始」就能進入下一輪。</p>
+        </details>
+      </div>
+      <figure aria-live="polite">
+        <img id="shot" src="media/ready.png" alt="倒數計時器啟動畫面">
+        <figcaption>啟動時預設為 5 分鐘，右上角已勾選置頂。</figcaption>
+      </figure>
+    </div>
+  </section>
+</main>
+<dialog aria-label="倒數計時器功能示範">
+  <button onclick="this.closest('dialog').close()">關閉 ×</button>
+  <video controls playsinline muted preload="metadata" src="media/countdown.mp4"></video>
+</dialog>
+<script>
+const screenShot = document.querySelector('#shot');
+const caption = document.querySelector('figcaption');
+for (const step of document.querySelectorAll('details')) {
+  step.addEventListener('toggle', () => {
+    if (!step.open) return;
+    screenShot.src = 'media/' + step.dataset.shot + '.png';
+    screenShot.alt = step.dataset.caption;
+    caption.textContent = step.dataset.caption;
+  });
+}
+const dialog = document.querySelector('dialog');
+const video = document.querySelector('video');
+document.querySelector('#play').onclick = () => {
+  dialog.showModal();
+  video.currentTime = 0;
+  video.play();
+};
+dialog.onclose = () => video.pause();
+</script>
+</body>
+</html>
