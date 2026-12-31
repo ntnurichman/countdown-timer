@@ -13,7 +13,13 @@
 - 新版回歸驗證通過，涵蓋視窗縮放、最小尺寸佈局、置頂、四組快選、輸入驗證、開始、暫停、繼續、加時及歸零。
 - 已確認 Windows 提示音檔存在，尚未確認喇叭實際出聲。下次由 [待辦](TODO.md) 的 5 秒試音開始。
 
+## 5 秒試音
+
+- 開啟專案中的執行檔，以 `0:05` 開始倒數。已觀察到剩餘時間縮短、進度條消退，歸零時顯示 `00:00:00` 與「時間到」。
+- 目前的工具無法擷取系統音訊，喇叭是否實際出聲仍待人耳確認。
+
 ## GitHub
 
 - 已建立私人 repo [ntnurichman/countdown-timer](https://github.com/ntnurichman/countdown-timer)，使用 `main` 分支與 GitHub `noreply` 提交者地址。
 - 已核對待提交檔案，並用 `git check-ignore` 確認 `.gitignore` 會排除 `.env` 和常見金鑰檔。
+- 依使用者要求將 repo 改為公開，已在 GitHub 設定與 repo 首頁確認顯示 `Public`。
